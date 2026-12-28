@@ -90,6 +90,7 @@
     $("#evnone").hidden = $$("#evup .evi").some(li => !li.hidden);
     const pv = $$("#evpastlist .evi").filter(li => !li.hidden).length;
     $("#pcount").textContent = pv;
+    refreshPastGroups();
     if (sel && sel.offsetParent === null) closeDet(false);
     firstCell(); renderMonth(); keepChipInView();
     if (push && history.replaceState) {
@@ -174,9 +175,40 @@
     return usualKey(li);
   };
   const setStatus = (li, st) => { const s = $(".status", li); s.className = "status stw-" + st; s.textContent = { up: "Upcoming", now: "On now", ended: "Ended" }[st]; };
+  // P33: Already held, grouped by year; fairs from 2024 and earlier sit in one closed "Earlier fairs" fold.
+  function regroupPast(past) {
+    const mk = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
+    const byYear = new Map();
+    past.forEach(li => { const y = (li.dataset.end || "").slice(0, 4); if (!byYear.has(y)) byYear.set(y, []); byYear.get(y).push(li); });
+    const years = [...byYear.keys()].sort().reverse();
+    const yearLi = y => {
+      const g = mk("li", "evyr"); g.dataset.year = y;
+      const h = mk("h4", "evyr-h"); const n = byYear.get(y).length;
+      h.textContent = y + " "; const s = mk("span", "evyr-n"); s.textContent = "(" + n + (n === 1 ? " fair)" : " fairs)"); h.appendChild(s);
+      const ul = mk("ul", "evyr-list"); byYear.get(y).forEach(li => ul.appendChild(li));
+      g.appendChild(h); g.appendChild(ul); return g;
+    };
+    pastList.textContent = "";
+    years.filter(y => +y >= 2025).forEach(y => pastList.appendChild(yearLi(y)));
+    const old = years.filter(y => +y < 2025);
+    if (old.length) {
+      const wrap = mk("li", "evold-wrap"), det = mk("details", "evold"); det.id = "evold";
+      const sum = mk("summary"); const nOld = old.reduce((acc, y) => acc + byYear.get(y).length, 0);
+      sum.appendChild(document.createTextNode("Earlier fairs, " + old[old.length - 1] + " to " + old[0] + " ("));
+      const cnt = mk("span"); cnt.id = "oldcount"; cnt.textContent = nOld + (nOld === 1 ? " fair" : " fairs"); sum.appendChild(cnt);
+      sum.appendChild(document.createTextNode(nOld === 1 ? " fair)" : " fairs)"));
+      const ul = mk("ul", "evyears"); ul.id = "evoldlist"; old.forEach(y => ul.appendChild(yearLi(y)));
+      det.appendChild(sum); det.appendChild(ul); wrap.appendChild(det); pastList.appendChild(wrap);
+    }
+  }
+  function refreshPastGroups() {
+    $$("#evpastlist .evyr").forEach(g => { const v = $$(".evi", g).filter(li => !li.hidden).length; g.hidden = !v; const s = $(".evyr-n", g); if (s) s.textContent = "(" + v + (v === 1 ? " fair)" : " fairs)"); });
+    const od = $("#evold");
+    if (od) { const v = $$(".evi", od).filter(li => !li.hidden).length; od.parentElement.hidden = !v; const c = $("#oldcount"); if (c) c.textContent = v + (v === 1 ? " fair" : " fairs"); }
+  }
   function refreshEvents() {
     $$(".evi[data-end]", up).forEach(li => {
-      if (li.dataset.end < TODAY) { setStatus(li, "ended"); li.classList.add("isp"); pastList.appendChild(li); }
+      if (li.dataset.end < TODAY) { setStatus(li, "ended"); li.classList.add("isp"); pastList.appendChild(li); }   // P33: regroupPast() files it under its year
       else setStatus(li, li.dataset.start <= TODAY ? "now" : "up");
     });
     $$(".evi[data-end]", pastList).forEach(li => {   // a visitor whose clock is earlier than the build date
@@ -194,7 +226,7 @@
       ul.appendChild(li);
     });
     const past = $$(".evi", pastList).sort((x, y) => (y.dataset.end || "").localeCompare(x.dataset.end || "") || $(".evn", x).textContent.localeCompare($(".evn", y).textContent));
-    past.forEach(li => pastList.appendChild(li));
+    regroupPast(past);   // P33: group by year; 2024 and older go in the "Earlier fairs" fold
     const ys = [...new Set(past.map(li => li.dataset.end.slice(0, 4)))].sort();
     $("#pcount").textContent = past.length;
     $("#pyrs").textContent = ys.length > 1 ? ys[0] + " to " + ys[ys.length - 1] : (ys[0] || "");

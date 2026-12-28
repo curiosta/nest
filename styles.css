@@ -908,3 +908,19 @@ details.fold.fold-lg>summary h2{font-size:1.35rem}
   .print-summary{border:1px solid #333;box-shadow:none;page-break-inside:avoid;margin:0}
   body.print-onepage .org-sec,body.print-onepage .hero,body.print-onepage .page-hero,body.print-onepage .org-toc,body.print-onepage .kit-box{display:none !important}
 }
+
+/* P33 legacy clean-up */
+.about-fold{margin:1.2rem 0}
+.about-fold>summary{font:600 1.25rem var(--serif)}
+.about-propose{margin:1.6rem 0}
+.about-updated .lastcheck{margin:.4rem 0}
+#evpastlist.evyears,.evyears{list-style:none;padding-left:0}
+.evyr{margin:1rem 0 .4rem}
+.evyr-h{font:600 1.1rem var(--serif);margin:.6rem 0 .3rem;color:var(--sea-900)}
+.evyr-n{font:500 .85rem var(--sans);color:var(--ink-2)}
+.evyr-list{list-style:none;padding-left:0}
+.evold-wrap{list-style:none;margin:1rem 0}
+details.evold{border:1px solid var(--line);border-radius:12px;padding:.4rem .9rem;background:var(--card)}
+details.evold>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.vig-fold{margin:.8rem 0 0;border:1px solid var(--line);border-radius:12px;padding:.4rem .9rem;background:var(--card)}
+details.vig-fold>summary{cursor:pointer;font:600 1.1rem var(--serif);min-height:44px;display:flex;align-items:center}
