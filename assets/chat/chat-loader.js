@@ -126,7 +126,7 @@
     sc.setAttribute("data-exclude", ".topbar, .sectionnav, #comments, .footer, .suggest, .lastcheck");
     sc.setAttribute("data-index", indexUrl);
     sc.setAttribute("data-page-cap", "8000");
-    sc.setAttribute("data-fab-label", "💬 Ask NEST");
+    sc.setAttribute("data-fab-label", "🔍 Search & Ask");
     sc.setAttribute("data-persona", persona);
     sc.setAttribute("data-suggestions", JSON.stringify(suggestions));
     sc.setAttribute("data-greeting", "Hi! I'm NEST's learning guide. Ask about jobs that stay human, training routes, job fairs or anything on this page, and I'll link the pages I use. To chat you connect your own OpenRouter account; NEST does not provide one. Always confirm dates and rules with the official source.");
@@ -137,9 +137,9 @@
       (function wait() {
         var f = document.querySelector(".btw-fab");
         if (f) {
-          f.title = "Ask NEST: the chat needs your own OpenRouter account";
+          f.title = "Search NEST pages with no account, or connect OpenRouter for AI chat";
           var d = document.createElement("span"); d.id = "btw-fab-note"; d.className = "btw-sr";
-          d.textContent = "The chat needs your own OpenRouter account.";
+          d.textContent = "Search NEST pages with no account; optional AI chat needs your own OpenRouter account.";
           f.insertAdjacentElement("afterend", d); f.setAttribute("aria-describedby", "btw-fab-note");
           var sh = document.querySelector(".btw-sheet");
           // P27: when the sheet closes (Esc, close button, backdrop), give focus back to the button that opened it.

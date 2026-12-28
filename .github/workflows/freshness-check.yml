@@ -1,0 +1,25 @@
+name: Weekly freshness check (read-only)
+
+on:
+  schedule:
+    # Mondays at 08:00 IST (02:30 UTC)
+    - cron: '30 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check calendar freshness and sample source links
+        run: node .github/scripts/freshness-check.mjs

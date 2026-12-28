@@ -90,5 +90,15 @@
         }
       });
     }
+
+    // P32 (28 Dec 2026): one-page printable summary button on /organise/ and /ngo/
+    Array.from(document.querySelectorAll("[data-print-summary]")).forEach(function (pb) {
+      pb.addEventListener("click", function () {
+        document.body.classList.add("print-onepage");
+        var clean = function () { document.body.classList.remove("print-onepage"); window.removeEventListener("afterprint", clean); };
+        window.addEventListener("afterprint", clean);
+        window.print();
+      });
+    });
   });
 })();

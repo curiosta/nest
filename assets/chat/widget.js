@@ -711,6 +711,89 @@
     sheet.appendChild(log); if (cfg.suggestions.length) sheet.appendChild(chips); sheet.appendChild(form);
     root.appendChild(fab); root.appendChild(backdrop); root.appendChild(sheet);
     document.body.appendChild(root);
+    // P32 (28 Dec 2026): Account-free BM25 keyword search over site-index.json shown first; OpenRouter AI chat stays optional.
+    var tabBar = h("div", "btw-tabs"); tabBar.setAttribute("role", "tablist"); tabBar.setAttribute("aria-label", "Search or AI chat");
+    var tSearch = h("button", "btw-tab on", "Search site (no account)"); tSearch.id = "btw-tab-search"; tSearch.type = "button"; tSearch.setAttribute("role", "tab"); tSearch.setAttribute("aria-selected", "true"); tSearch.setAttribute("aria-controls", "btw-panel-search");
+    var tChat = h("button", "btw-tab", "AI chat (OpenRouter)"); tChat.id = "btw-tab-chat"; tChat.type = "button"; tChat.setAttribute("role", "tab"); tChat.setAttribute("aria-selected", "false"); tChat.setAttribute("aria-controls", "btw-panel-chat");
+    tabBar.appendChild(tSearch); tabBar.appendChild(tChat);
+
+    var sWrap = h("div", "btw-search-panel"); sWrap.id = "btw-panel-search"; sWrap.setAttribute("role", "tabpanel"); sWrap.setAttribute("aria-labelledby", "btw-tab-search");
+    var sForm = document.createElement("form"); sForm.className = "btw-sform";
+    var sIn = document.createElement("input"); sIn.type = "search"; sIn.className = "btw-sin";
+    sIn.setAttribute("aria-label", "Search NEST pages"); sIn.placeholder = "Search trades, fairs, states, or guides...";
+    var sGo = h("button", "btw-sgo", "Search"); sGo.type = "submit";
+    sForm.appendChild(sIn); sForm.appendChild(sGo);
+
+    var sQuick = h("div", "btw-squick");
+    ["Gujarat", "ITI trades", "1930 helpline", "Credit Processing Officer"].forEach(function (term) {
+      var qb = h("button", "btw-chip", term); qb.type = "button";
+      qb.addEventListener("click", function () { sIn.value = term; runSiteSearch(term); });
+      sQuick.appendChild(qb);
+    });
+    var sStat = h("p", "btw-sstat", "Type a word to search all 32 NEST pages. No account or login needed.");
+    sStat.setAttribute("aria-live", "polite");
+    var sRes = h("ul", "btw-sres");
+    sWrap.appendChild(sForm); sWrap.appendChild(sQuick); sWrap.appendChild(sStat); sWrap.appendChild(sRes);
+
+    function runSiteSearch(raw) {
+      var q = String(raw || "").trim();
+      sRes.textContent = "";
+      if (!q) { sStat.textContent = "Type a word to search all 32 NEST pages. No account or login needed."; return; }
+      sStat.textContent = "Searching...";
+      ensureIndex().then(function (idx) {
+        if (!idx) { sStat.textContent = "Could not load the site index. Try again."; return; }
+        var hits = bm25Search(idx, q, 20);
+        var seen = {}, top = [];
+        for (var i = 0; i < hits.length && top.length < 8; i++) {
+          var c = hits[i].chunk || hits[i], u = (c && c.url) || "/";
+          if (seen[u]) continue;
+          seen[u] = 1; top.push(c);
+        }
+        if (!top.length) { sStat.textContent = "No pages matched \"" + q + "\". Try a shorter word or a domain name."; return; }
+        sStat.textContent = top.length + (top.length === 1 ? " matching page" : " matching pages") + " for \"" + q + "\":";
+        top.forEach(function (c) {
+          var li = h("li", "btw-sitem");
+          var a = document.createElement("a"); a.className = "btw-slink"; a.href = safeHref(c.url || "/");
+          a.textContent = c.title || c.url || "Page";
+          a.addEventListener("click", function () { closeSheet(); });
+          var meta = h("span", "btw-smeta", (c.heading || c.section ? (c.heading || c.section) + " · " : "") + (c.url || "/"));
+          var snip = h("p", "btw-ssnip", String(c.text || "").replace(/\s+/g, " ").trim().slice(0, 165) + "...");
+          li.appendChild(a); li.appendChild(meta); li.appendChild(snip);
+          sRes.appendChild(li);
+        });
+      });
+    }
+    var sTimer = null;
+    sIn.addEventListener("input", function () { clearTimeout(sTimer); sTimer = setTimeout(function () { runSiteSearch(sIn.value); }, 180); });
+    sForm.addEventListener("submit", function (e) { e.preventDefault(); clearTimeout(sTimer); runSiteSearch(sIn.value); });
+
+    var chatWrap = h("div", "btw-chat-panel"); chatWrap.id = "btw-panel-chat"; chatWrap.setAttribute("role", "tabpanel"); chatWrap.setAttribute("aria-labelledby", "btw-tab-chat");
+    Array.from(sheet.children).filter(function (el) { return el !== grip && el !== head; }).forEach(function (el) { chatWrap.appendChild(el); });
+    sheet.appendChild(chatWrap);
+
+    function setTab(mode, moveFocus) {
+      var isS = mode === "search";
+      tSearch.className = "btw-tab" + (isS ? " on" : ""); tSearch.setAttribute("aria-selected", String(isS)); tSearch.tabIndex = isS ? 0 : -1;
+      tChat.className = "btw-tab" + (!isS ? " on" : ""); tChat.setAttribute("aria-selected", String(!isS)); tChat.tabIndex = !isS ? 0 : -1;
+      sWrap.hidden = !isS; chatWrap.hidden = isS;
+      conn.hidden = isS; sel.hidden = isS;
+      if (moveFocus) { try { (isS ? sIn : ta).focus(); } catch (e) {} }
+    }
+    tSearch.addEventListener("click", function () { setTab("search", true); });
+    tChat.addEventListener("click", function () { setTab("chat", false); refresh(); try { ta.focus(); } catch (e) {} });
+    tabBar.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        var next = tSearch.getAttribute("aria-selected") === "true" ? "chat" : "search";
+        setTab(next, false);
+        (next === "search" ? tSearch : tChat).focus();
+      }
+    });
+    head.insertAdjacentElement("afterend", tabBar);
+    tabBar.insertAdjacentElement("afterend", sWrap);
+    setTab("search", false);
+    fab.addEventListener("click", function () { if (tSearch.getAttribute("aria-selected") === "true") { setTab("search", false); setTimeout(function () { try { sIn.focus(); } catch (e) {} }, 80); } });
+
 
     var history = loadHistory();
 

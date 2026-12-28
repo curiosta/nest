@@ -58,3 +58,25 @@
   .btw-fab .btw-fab-ico{font-size:22px;line-height:1}
   .btw-model,.btw-conn,.btw-note,.btw-remember,.btw-chip{font-size:14px}
 }
+
+
+/* P32 (28 Dec 2026): account-free site search panel inside Ask NEST drawer */
+.btw-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 12px;background:#f4f1ea;border-bottom:1px solid #e4e0d6}
+.btw-tab{font:600 13px/1.2 var(--sans,Inter,system-ui,sans-serif);min-height:40px;padding:8px 10px;border-radius:10px;border:1.5px solid #cbd5dc;background:#fff;color:#0b1f2e;cursor:pointer}
+.btw-tab.on{background:#06243a;border-color:#06243a;color:#fff}
+.btw-tab:focus-visible{outline:3px solid #ff6b4a;outline-offset:2px}
+.btw-search-panel{display:flex;flex-direction:column;gap:8px;padding:12px;overflow-y:auto;flex:1 1 auto;min-height:220px}
+.btw-search-panel[hidden],.btw-chat-panel[hidden]{display:none}
+.btw-chat-panel{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.btw-sform{display:flex;gap:6px}
+.btw-sin{flex:1 1 auto;min-height:44px;padding:8px 12px;border:1.5px solid #0f6e8c;border-radius:10px;font:500 15px var(--sans,Inter,system-ui,sans-serif);color:#0b1f2e;background:#fff}
+.btw-sin:focus-visible{outline:3px solid #ff6b4a;outline-offset:1px}
+.btw-sgo{min-height:44px;padding:8px 14px;border-radius:10px;border:0;background:#ff6b4a;color:#041726;font:700 14px var(--sans,Inter,system-ui,sans-serif);cursor:pointer}
+.btw-sgo:focus-visible{outline:3px solid #06243a;outline-offset:2px}
+.btw-squick{display:flex;flex-wrap:wrap;gap:6px}
+.btw-sstat{margin:2px 0 0;font-size:13px;color:#2d4354}
+.btw-sres{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.btw-sitem{padding:10px 12px;border:1px solid #e4e0d6;border-radius:10px;background:#f7f4ee}
+.btw-slink{font:700 14px/1.3 var(--sans,Inter,system-ui,sans-serif);color:#06243a;text-decoration:underline;text-underline-offset:2px;display:block}
+.btw-smeta{display:block;font:500 12px var(--mono,monospace);color:#0f6e8c;margin:2px 0 4px}
+.btw-ssnip{margin:0;font-size:13px;line-height:1.45;color:#2d4354}

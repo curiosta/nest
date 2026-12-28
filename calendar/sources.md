@@ -300,3 +300,13 @@ Domains are grouped by side: 17 Work with AI, 5 Work for AI. Two domains added: 
 - **Uttar Pradesh Rojgaar Sangam — active district job fairs** + datacentres-cooling, electronics-chips-robotics: all-domain hub
 - **National Apprenticeship Mela 2022 (700+ locations)** + electronics-chips-robotics: the fair's own note lists electronics among its 30+ sectors
 - **Karnataka State Mega Job Fair — Yuva Samruddhi (Bengaluru)** + electronics-chips-robotics: the listed employers include Foxconn and Wistron (electronics assembly)
+
+
+## P32 calendar refresh (checked 28 Dec 2026)
+
+- **Tripura Kaushal Mahotsav 2026 — Agartala (18 Dec 2026, Tripura):** PIB Delhi PRID 2351579 — https://pib.gov.in/PressReleasePage.aspx?PRID=2351579
+- **Rajkot Cluster-Level Job Fair / Rozgaar Bharti Mela (1 Jan 2027, Gujarat):** Bhaskar English — https://www.bhaskarenglish.in/local/gujarat/rajkot/news/rajkot-job-fair-recruitment-january-private-companies-hiring-140087437.html
+- **UP Kaushal Mahotsav — Baghpat (6 Jan 2027), Lucknow (10 Jan 2027), Agra (13 Jan 2027, Uttar Pradesh):** Jagran Josh — https://www.jagranjosh.com/general-knowledge/up-rojgaar-mela-january-2027-baghpat-lucknow-agra-date-and-time-direct-link-1820015342-2
+- **Pudukkottai Mega Private Sector Job Fair (9 Jan 2027, Tamil Nadu):** Tamil Nadu Private Job Portal — https://www.tnprivatejobs.tn.gov.in/ViewData/jobfair_view/262612220045
+- **Bharat Renewable Job Fair 2.0 (29–31 Jan 2027, Rajasthan):** AllEvents — https://allevents.in/jaipur/bharat-renewable-job-fair-2nd-edition/200030987276457
+- **Recurring year-round hubs:** 7 official portal spans extended through Dec 2027, checked 28 Dec 2026.

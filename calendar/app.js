@@ -11,7 +11,7 @@
   const H = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const ext = (url, text) => '<a href="' + H(url) + '" target="_blank" rel="noopener">' + text + "</a>";
   const DL = {}; D.domains.forEach(d => { DL[d[0]] = d[1]; });
-  const state = { g: "all", month: CUR, y: Y0 };
+  const state = { g: "all", st: "all", month: CUR, y: Y0 };
   const cal = $("#cal");
 
   // ---------- current month column ----------
@@ -85,7 +85,7 @@
     $$(".chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.g === g)));
     $$("#cal tbody").forEach(tb => { const gp = tb.dataset.group || "";
       tb.hidden = gp.indexOf("side-") === 0 ? !(g === "all" && (!state.side || state.side === "all" || gp === "side-" + state.side)) : !((g === "all" && sideOk([gp])) || tb.dataset.group === g); });
-    $$("#evlist .evi").forEach(li => { li.hidden = !inDom(li); });
+    $$("#evlist .evi").forEach(li => { const stOk = state.st === "all" || li.dataset.state === state.st || (state.st !== "India" && li.dataset.state === "India" && Boolean(li.dataset.yr)); li.hidden = !(inDom(li) && stOk); });
     $$("#evlist .evmon").forEach(m => { m.hidden = !$$(".evi", m).some(li => !li.hidden); });
     $("#evnone").hidden = $$("#evup .evi").some(li => !li.hidden);
     const pv = $$("#evpastlist .evi").filter(li => !li.hidden).length;
@@ -99,6 +99,19 @@
     }
   }
   $$(".chip").forEach(b => b.addEventListener("click", () => applyDom(b.dataset.g, true)));
+  const stSel = $("#state-ev");
+  function applyState(st, push) {
+    state.st = st || "all";
+    if (stSel && stSel.value !== state.st) stSel.value = state.st;
+    $$("#hubs .hub-card").forEach(c => { c.hidden = state.st !== "all" && c.dataset.state !== state.st && c.dataset.state !== "India"; });
+    applyDom(state.g, false);
+    if (push && history.replaceState) {
+      const u = new URL(location.href);
+      if (state.st === "all") u.searchParams.delete("state"); else u.searchParams.set("state", state.st);
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
+    }
+  }
+  if (stSel) stSel.addEventListener("change", () => applyState(stSel.value, true));
   // phase 16: Work with AI / Work for AI filter (both rows in sync); hides the other side's rows, chips and fairs
   function applySide(v) {
     state.side = v;
@@ -128,7 +141,7 @@
     const peak = byDom(rows.filter(r => r.m[m] === "P")), poss = byDom(rows.filter(r => r.m[m] === "Y"));
     const evs = [];
     D.fairs.forEach(f => {
-      if (!f.start || f.end < TODAY || !inG(f.domains)) return;
+      if (!f.start || f.end < TODAY || !inG(f.domains) || (state.st !== "all" && f.state !== state.st)) return;
       if (f.start.slice(0, 7) <= ym && f.end.slice(0, 7) >= ym) evs.push({ k: f.start, name: f.name, t: (f.start <= TODAY ? "On now · " : "") + f.when, where: f.where, url: f.url });
     });
     D.series.forEach(s => {
@@ -201,7 +214,9 @@
     const c = $('#cal tr.rw[data-dom="' + s + '"] td.st'); if (c) roving(c);
   }
   window.addEventListener("hashchange", hashHl);
-  const q = new URLSearchParams(location.search).get("domain");
+  const qs = new URLSearchParams(location.search);
+  const q = qs.get("domain"), qst = qs.get("state");
+  if (qst && stSel && Array.from(stSel.options).some(o => o.value === qst)) { state.st = qst; stSel.value = qst; }
   applyDom(q && DL[q] ? q : "all", false);
   hashHl();
   // sticky month header sits right under the site header (taller on phones, where the nav wraps)

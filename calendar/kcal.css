@@ -204,3 +204,31 @@ main.kc .lvnote a{color:var(--sea-500);font-weight:600;text-decoration:underline
   .kc .cal-hero{padding:36px 0 30px}
   .kc section.block{padding:40px 0}
 }
+
+
+/* P32 (28 Dec 2026): state filter, safety checklist, year-round hubs block */
+.cal-safety{margin:16px 0 20px;background:#fff;border:1.5px solid var(--sea-500);border-radius:var(--radius);padding:0}
+.cal-safety>summary{cursor:pointer;list-style:none;padding:14px 18px;font:700 1rem var(--sans);color:var(--sea-900);display:flex;align-items:center;justify-content:space-between;min-height:48px}
+.cal-safety>summary::-webkit-details-marker{display:none}
+.cal-safety>summary::after{content:"+";font:700 1.2rem var(--mono);color:var(--sea-500);margin-left:12px}
+.cal-safety[open]>summary::after{content:"−"}
+.cal-safety>summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:var(--radius)}
+.cal-safety .fold-body{padding:0 18px 16px;color:var(--ink-2)}
+.cal-safety ul{margin:8px 0 10px;padding-left:20px}
+.cal-safety li{margin:6px 0}
+.cal-safety .safety-more{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+.state-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px;width:100%}
+.state-bar label{font:700 .85rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--sea-500)}
+.state-sel{font:600 .95rem var(--sans);min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--sea-500);background:#fff;color:var(--sea-900);max-width:100%}
+.state-sel:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.state-hint{font-size:.85rem;color:var(--muted)}
+.hubs-box{margin:20px 0 28px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.hubs-head h3{font:600 1.35rem var(--serif);margin:4px 0 6px;color:var(--sea-900)}
+.hubs-head p{margin:0 0 14px;color:var(--ink-2);font-size:.95rem}
+.hubs-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.hub-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--sand)}
+.hub-card[hidden]{display:none}
+.hub-st{display:inline-block;font:700 .72rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--sea-500);margin-bottom:4px}
+.hub-card h4{margin:0 0 4px;font:700 .96rem var(--sans);line-height:1.35}
+.hub-card h4 a{color:var(--sea-900);text-decoration:underline;text-underline-offset:2px}
+.hub-card p{margin:0;font-size:.85rem;color:var(--ink-2)}
