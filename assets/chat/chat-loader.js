@@ -81,7 +81,7 @@
       "How does NEST verify what it lists?",
       "How do I join the NEST WhatsApp community?",
       "What does NEST publish, and what does it leave out?",
-      "What changed recently on NEST?"
+      "Which job fairs are coming up, and where are the official intake portals?"
     ]
   };
   var suggestions;

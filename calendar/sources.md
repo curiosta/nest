@@ -4,7 +4,7 @@ This page lists the sources behind the [NEST job-fair calendar](/calendar/). The
 - Exact dates only when the next edition is officially announced.
 - Otherwise “Usually …” or “Not yet announced · Last: …”. We never invent dates.
 - Calendar of **fairs only** — no individual job listings.
-- Include in-person and verified online melas that include physical-domain jobs (mixed multi-sector OK; not digital-desk-only, except events hiring for Human in the Loop roles such as data annotation or AI review).
+- Include in-person and verified online melas that include hands-on jobs (mixed multi-sector OK; not digital-desk-only, except events hiring for Human in the Loop roles such as data annotation or AI review).
 - Coverage: verified fairs from Oct 2021 to now, plus upcoming. Exact dates for past editions only when official/news-backed; never invent.
 - Recruitment rallies, government appointment-letter events, apprenticeship melas and political-organiser fairs are tagged as such.
 - Drop flyer-only, news-without-official-URL, and digital-desk-only hiring events with no Human in the Loop roles.
@@ -249,39 +249,39 @@ The calendar uses the same layout as kinetic.curiosta.com/calendar/. It has a gr
 - **Generic private WhatsApp / aggregator ITI flyers (sarkaritantra, itijobs blogs)** — Third-party blogs without the ITI's own official notice URL — fail verification.
 - **FICCI Global Skills Summit 2026** — Official skills-policy summit (globalskills.ficci.in), not a job fair for seekers — out of calendar scope.
 - **CII WorkSkills Competition pages** — Skills competition / showcase, not a verified job-fair registration event with employer interviews.
-- **Odisha Nijukti Mela (7 Feb 2025; 15 Sep 2025)** — State appointment-letter ceremonies for already-selected recruits across departments; posts not itemised, so the physical-domain rule can't be checked. (National Rozgar Mela kept because PIB itemises its sectors.)
-- **Kerala Niyukti/Niyukthi: Palakkad 11 Dec 2021, Thrissur 20 Dec 2021, CUSAT 31 Aug 2024, CUSAT 13 Sep 2025** — Real state fairs, but the sources checked did not itemise roles, so physical-domain jobs are unverified. Re-add when an employer list is found (Kozhikode 2021 and Kochi 2023 are listed).
-- **Telangana Husnabad mega job mela (24 Jun 2024)** — Govt Youth Affairs dept mela (Telangana Today) — role mix not reported; physical-domain rule unverified.
+- **Odisha Nijukti Mela (7 Feb 2025; 15 Sep 2025)** — State appointment-letter ceremonies for already-selected recruits across departments; posts not itemised, so we can't check which jobs the fair included. (National Rozgar Mela kept because PIB itemises its sectors.)
+- **Kerala Niyukti/Niyukthi: Palakkad 11 Dec 2021, Thrissur 20 Dec 2021, CUSAT 31 Aug 2024, CUSAT 13 Sep 2025** — Real state fairs, but the sources checked did not itemise roles, so hands-on jobs are unverified. Re-add when an employer list is found (Kozhikode 2021 and Kochi 2023 are listed).
+- **Telangana Husnabad mega job mela (24 Jun 2024)** — Govt Youth Affairs dept mela (Telangana Today) — role mix not reported; not checked which jobs the fair included.
 - **Delhi government mega job fair (announced for Jul 2025)** — Announcement only; no confirmation it was held, no date/venue. Delhi 'Rozgar Mela 2.0' (9 Mar 2024) is LinkedIn-only.
 - **Army recruitment rally, AOC Centre Secunderabad (29 Nov 2021 – 30 Jan 2022)** — Pre-Agnipath rally announced 'subject to COVID-19'; no confirmation it was held.
 - **Navy / Air Force Agniveer intakes** — Selection is via online exams and centre-based tests, not open rallies; no verifiable rally in the window.
 - **Haryana ITI 'mega job fair' posts (aggregator blogs) and ITI campus drives** — Blogs fail verification; single-ITI drives are below the fair threshold. Haryana is covered by the DDU-GKY Rohtak mela (official newsletter).
 - **Hyderabad private 'mega job fairs' (Jan / Apr 2025)** — Private organisers with no official event page or credible independent coverage.
-- **Other TN Chennai mega fairs (14 Dec 2024; 8 Feb, 29 Mar, 20 Dec 2025)** — Only aggregator/blog pages found this pass — TBC until the tnprivatejobs.tn.gov.in fair page is located.
-- **MCC fairs at IMS Noida / NICS Noida; Andhra University MCC (18 Jun 2025); NIELIT MCC Mega Job Fair 2023** — PR-wire or blog only, or the official page timed out — TBC.
-- **Bihar Labour Resources Dept district fairs from 16 Jan 2025** — Series announced (TOI) without per-district dates verified — TBC.
+- **Other TN Chennai mega fairs (14 Dec 2024; 8 Feb, 29 Mar, 20 Dec 2025)** — Only aggregator/blog pages found this pass — To confirm until the tnprivatejobs.tn.gov.in fair page is located.
+- **MCC fairs at IMS Noida / NICS Noida; Andhra University MCC (18 Jun 2025); NIELIT MCC Mega Job Fair 2023** — PR-wire or blog only, or the official page timed out — To confirm.
+- **Bihar Labour Resources Dept district fairs from 16 Jan 2025** — Series announced (TOI) without per-district dates verified — To confirm.
 - **PMNAM district items: Udhampur 8 Jul 2024, Ranipet Jun 2025, Thoothukudi 11 Nov 2024** — Local-outlet only, mela date not shown, or official page now 404 — covered by the PMNAM monthly series entry.
 - **Other large private-verified fairs** — None found in this pass with both an official event page and credible independent coverage.
 - **Maharashtra Rozgar Mahakumbh 29 Sep 2026 news-only writeups** — News coverage without a durable dated official event page we could re-verify for a next edition — use MahaSwayam portal hub instead.
-- **DGR ex-servicemen job fair — Ahmedabad, 25 Jul 2025** — PIB confirms an Ahmedabad edition was held in FY 2025-26, but the exact date is from a local outlet we could not re-open (HTTP 409). TBC.
-- **DGR job fair for Armed Forces officers — New Delhi, 22 Sep 2025** — Officer / corporate roles, not physical-domain frontline jobs.
+- **DGR ex-servicemen job fair — Ahmedabad, 25 Jul 2025** — PIB confirms an Ahmedabad edition was held in FY 2025-26, but the exact date is from a local outlet we could not re-open (HTTP 409). To confirm.
+- **DGR job fair for Armed Forces officers — New Delhi, 22 Sep 2025** — Officer / corporate roles, not hands-on frontline jobs.
 - **DGR FY 2026-27 individual city dates** — Listed only as one series card: the DGR document calls the calendar tentative, so no exact-day cards.
-- **Rojgar Mahakumbh 2026 — Prayagraj, 9–10 Oct 2026** — On the TSSC list, but the organiser is not named there. TBC.
-- **Don Bosco Job Placement Network fairs (Guwahati 16 Sep, Dimapur 1 Aug, Bareilly 31 Jul 2026)** — Seen only on the TSSC list; no organiser page checked. TBC.
+- **Rojgar Mahakumbh 2026 — Prayagraj, 9–10 Oct 2026** — On the TSSC list, but the organiser is not named there. To confirm.
+- **Don Bosco Job Placement Network fairs (Guwahati 16 Sep, Dimapur 1 Aug, Bareilly 31 Jul 2026)** — Seen only on the TSSC list; no organiser page checked. To confirm.
 - **Goldi Solar Knock-RE 2025 (multi-city solar job fair)** — Official page is password-protected; coverage is a paid press release; roles are module manufacturing. Dropped.
-- **KREEPA Green Power Expo job fair — Kochi, 27 Nov 2026** — Organiser site lists the job fair, but the page also carries unrelated injected content and we found no independent coverage. TBC.
-- **PSSC Rozgar Mela — Churu, 15 Jul 2025 (smart-meter technicians)** — Seen only in the Power SSC's LinkedIn post; no web page. TBC.
-- **SIS security-guard recruitment camps via district employment offices (2025)** — Local-news items only, no official notice re-checked. TBC.
-- **Wings India 2024 Aviation Job Fair** — Only a LinkedIn post found. TBC.
+- **KREEPA Green Power Expo job fair — Kochi, 27 Nov 2026** — Organiser site lists the job fair, but the page also carries unrelated injected content and we found no independent coverage. To confirm.
+- **PSSC Rozgar Mela — Churu, 15 Jul 2025 (smart-meter technicians)** — Seen only in the Power SSC's LinkedIn post; no web page. To confirm.
+- **SIS security-guard recruitment camps via district employment offices (2025)** — Local-news items only, no official notice re-checked. To confirm.
+- **Wings India 2024 Aviation Job Fair** — Only a LinkedIn post found. To confirm.
 - **Singareni (SCCL) mega job mela — Godavarikhani, 18 May 2025** — Held in a coal belt, but Telangana Today lists banking, marketing, finance, health care, IT and retail employers, not mining jobs. Not tagged as mining.
-- **NSDC Kaushal Mahotsav — Dhenkanal, 6 Nov 2022 (Domestic Workers, B&W, Mining and Agriculture SSCs reported)** — The official NSDC report PDF now returns an HTML page and the archived copy is truncated, so we could not re-check it. TBC.
-- **B&WSSC job fairs (Gurugram, Bhubaneswar, Mumbai, NSTI Noida 'Monsoon 2022')** — Seen only in syndicated news items without a clear date or an official page. TBC.
+- **NSDC Kaushal Mahotsav — Dhenkanal, 6 Nov 2022 (Domestic Workers, B&W, Mining and Agriculture SSCs reported)** — The official NSDC report PDF now returns an HTML page and the archived copy is truncated, so we could not re-check it. To confirm.
+- **B&WSSC job fairs (Gurugram, Bhubaneswar, Mumbai, NSTI Noida 'Monsoon 2022')** — Seen only in syndicated news items without a clear date or an official page. To confirm.
 - **Dhaksha drones at Namo Maharojgar Melava, Baramati (2024)** — The company page describes promoting drone-pilot training and franchises (a training provider), not hiring. Not tagged.
-- **Drone-pilot walk-ins (ideaForge Navi Mumbai May 2024; ICSTPP Vijayawada Jun 2024)** — Single-employer drives seen only on LinkedIn or job-news sites. TBC.
+- **Drone-pilot walk-ins (ideaForge Navi Mumbai May 2024; ICSTPP Vijayawada Jun 2024)** — Single-employer drives seen only on LinkedIn or job-news sites. To confirm.
 - **Craft and handloom melas (e.g. trade and sales fairs)** — Sales events for artisans, not hiring fairs. Not listed, by design.
-- **12 Oct re-check: MCC/NCS Mizoram Mega Job Fair, Aizawl (9-10 May 2023)** — Date and venue confirmed (Millennium Centre, Aizawl), but the role mix appears only in LinkedIn posts; the NCS newsletter PDF would not load. Physical-domain rule unverified.
+- **12 Oct re-check: MCC/NCS Mizoram Mega Job Fair, Aizawl (9-10 May 2023)** — Date and venue confirmed (Millennium Centre, Aizawl), but the role mix appears only in LinkedIn posts; the NCS newsletter PDF would not load. Not checked which jobs the fair included.
 - **12 Oct re-check: MCC Nagpur mega job fair (19 May 2023)** — Roles per the cited NCS newsletter (as reported): sales, insurance advisor, marketing, computer operator. Desk roles, out of scope.
-- **12 Oct re-check: NICS/MCC fairs at Ghaziabad (24 Jul, 29 Aug 2023), Noida (6 Oct 2023), Lucknow University (9-10 Mar 2024)** — NICS annual report PDF unreachable from our side; roles not itemised (Noida listed IT, telecom, retail, BFSI). Physical-domain rule unverified.
+- **12 Oct re-check: NICS/MCC fairs at Ghaziabad (24 Jul, 29 Aug 2023), Noida (6 Oct 2023), Lucknow University (9-10 Mar 2024)** — NICS annual report PDF unreachable from our side; roles not itemised (Noida listed IT, telecom, retail, BFSI). Not checked which jobs the fair included.
 - **12 Oct re-check: DU Job Mela (8 Oct 2025)** — Campus placement for DU students and alumni; role mix not found and outcome not reported.
 - **12 Oct re-check: five UP divisional rozgar melas (early 2026)** — Announcement only (ET, 5 Jan 2026): no dates, districts or venues.
 - **12 Oct re-check: Unnao vrihad rozgar mela (8 Oct 2026)** — Only source is an X post by the UP employment directorate, which we could not read (X rate limit); trades not itemised.
