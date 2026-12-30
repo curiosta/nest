@@ -1,0 +1,21 @@
+{
+  "name": "NEST Collective",
+  "short_name": "NEST",
+  "description": "Jobs that stay human in India, and the verified job fairs and official intake portals that hire for them.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f7f4ee",
+  "theme_color": "#06243a",
+  "icons": [
+    {
+      "src": "/assets/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/nest-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

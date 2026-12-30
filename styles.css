@@ -24,7 +24,8 @@
 html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--sand);line-height:1.62;font-size:17px;-webkit-font-smoothing:antialiased}
 a{color:var(--sea-500);text-underline-offset:3px}
-a:hover{color:var(--coral)}
+a:hover{color:#b23c22}
+.hero a:hover,.footer a:hover,.topbar a:hover,.block.dark a:hover{color:var(--coral)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .topbar{position:sticky;top:0;z-index:50;background:rgba(4,23,38,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:var(--nav-h)}
@@ -879,7 +880,7 @@ details.fold.fold-lg>summary h2{font-size:1.35rem}
   .topbar,.footer,.btw-root,#comments,.toc,.print-btn,.skip{display:none !important}
   body{background:#fff !important;color:#000 !important;font-size:11pt;line-height:1.4}
   .print-summary{border:1px solid #333;box-shadow:none;page-break-inside:avoid;margin:0}
-  body.print-onepage .org-sec,body.print-onepage .hero,body.print-onepage .page-hero,body.print-onepage .org-toc,body.print-onepage .kit-box{display:none !important}
+  body.print-onepage .org-sec,body.print-onepage .hero,body.print-onepage .page-hero,body.print-onepage .px-intro,body.print-onepage #org-toc,body.print-onepage .kitbox,body.print-onepage aside.suggest,body.print-onepage .lastcheck{display:none !important}
 }
 
 /* P33 legacy clean-up */
@@ -916,7 +917,7 @@ details.kit-tech>summary{font:600 1.05rem var(--sans)}
 .pathcard-main b::after{content:"→";color:var(--sea-500)}
 .pathcard-main span{display:block;color:var(--ink-2);font-size:.98rem}
 .pathcard-main:hover b,.pathcard-main:focus-visible b{text-decoration:underline}
-.pathcard-main:focus-visible,.pathcard-sub:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
+.pathcard-main:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
 .paths-filter{margin:14px 0 0}
 .paths-more{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px}
 .paths-more a{display:inline-flex;align-items:center;min-height:44px;color:var(--sea-700);font-weight:600;text-decoration:underline;text-underline-offset:3px}
@@ -941,20 +942,17 @@ details.kit-tech>summary{font:600 1.05rem var(--sans)}
   .hero{padding:12px 0 10px}
   .hero .pill{margin-bottom:4px}
   .hero h1.hero-h1{font-size:1.5rem;margin-bottom:.4rem}
-  .hero .hero-for{font-size:1rem;margin-bottom:10px}
+  .hero .hero-for{font-size:1rem;margin-bottom:8px}
   .hero .hero-ctas{margin-bottom:10px}
   .hero .hero-ctas .btn{min-height:44px;padding:9px 14px}
   .hero .hero-scope,.hero .hero-view{font-size:.9rem}
   .hero .hero-view{margin-top:.35rem}
-  .hero .hero-for{margin-bottom:8px}
   .start-paths{padding:8px 0 12px}
-  .start-paths h2{margin:.1rem 0 .3rem}
+  .start-paths h2{font-size:1.25rem;margin:.1rem 0 .3rem}
   .paths3{gap:6px;margin-top:.2rem}
-  .start-paths h2{font-size:1.25rem}
   .pathcard-main{padding:.4rem .9rem .4rem}
-  .pathcard-main b{font-size:1.12rem;margin-bottom:.1rem}
+  .pathcard-main b{font-size:1.12rem;line-height:1.2;margin-bottom:.1rem}
   .pathcard-main span{font-size:.92rem;line-height:1.35}
-  .pathcard-main b{line-height:1.2}
   .paths-filter{margin-top:10px}
 }
 .who-tag{display:inline-block;font:600 .8rem var(--sans);color:var(--ink);background:var(--sand);border:1.5px solid var(--ink-2);border-radius:999px;padding:0 8px;margin-left:6px}

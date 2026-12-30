@@ -88,7 +88,7 @@
     $$("#evlist .evi").forEach(li => { const stOk = state.st === "all" || li.dataset.state === state.st || (state.st !== "India" && li.dataset.state === "India" && Boolean(li.dataset.yr)); const whoOk = !state.who || state.who === "all" || li.dataset.who === state.who; li.hidden = !(inDom(li) && stOk && whoOk); });
     if (window.p37Who) window.p37Who(true);
     $$("#evlist .evmon").forEach(m => { m.hidden = !$$(".evi", m).some(li => !li.hidden); });
-    $("#evnone").hidden = $$("#evup .evi").some(li => !li.hidden);
+    $("#evnone").hidden = $$("#evup .evi").some(li => !li.hidden) || Boolean($("#who-none") && !$("#who-none").hidden);
     const pv = $$("#evpastlist .evi").filter(li => !li.hidden).length;
     $("#pcount").textContent = pv;
     refreshPastGroups();
@@ -142,8 +142,9 @@
     const item = x => '<li><a class="sn" href="/domains/' + x.s + '/">' + H(DL[x.s]) + '</a><span class="nt">' + x.rg.map(H).join(" · ") + "</span></li>";
     const peak = byDom(rows.filter(r => r.m[m] === "P")), poss = byDom(rows.filter(r => r.m[m] === "Y"));
     const evs = [];
-    D.fairs.forEach(f => {
-      if (!f.start || f.end < TODAY || !inG(f.domains) || (state.st !== "all" && f.state !== state.st)) return;
+    D.fairs.forEach((f, fi) => {
+      const fEl = $('#evup .evi[data-f="' + fi + '"]'); const fWho = fEl ? fEl.dataset.who : "";
+      if (!f.start || f.end < TODAY || !inG(f.domains) || (state.st !== "all" && f.state !== state.st) || (state.who && state.who !== "all" && fWho && fWho !== state.who)) return;
       if (f.start.slice(0, 7) <= ym && f.end.slice(0, 7) >= ym) evs.push({ k: f.start, name: f.name, t: (f.start <= TODAY ? "On now · " : "") + f.when, where: f.where, url: f.url, linkLabel: f.linkLabel });
     });
     D.series.forEach(s => {
@@ -155,7 +156,7 @@
     let h = '<div class="mcol"><h3><span class="key P" aria-hidden="true"></span>Peak</h3>' + (peak.length ? "<ul>" + peak.map(item).join("") + "</ul>" : '<p class="empty">No domain at its peak' + grp + ".</p>") + "</div>";
     h += '<div class="mcol"><h3><span class="key Y" aria-hidden="true"></span>Possible</h3>' + (poss.length ? "<ul>" + poss.map(item).join("") + "</ul>" : '<p class="empty">Nothing marked possible' + grp + ".</p>") + "</div>";
     h += '<div class="mcol"><h3><span class="key E" aria-hidden="true"></span>Fairs</h3>' + (evs.length ? "<ul>" + evs.map(e =>
-      "<li><b>" + H(e.name) + '</b><span class="nt">' + H(e.t) + " · " + H(e.where) + " · " + ext(e.url, e.linkLabel || "Official page ↗") + "</span></li>").join("") + "</ul>" :
+      "<li><b>" + H(e.name) + '</b><span class="nt">' + H(e.t) + " · " + H(e.where) + " · " + ext(e.url, H(e.linkLabel || "Official page ↗")) + "</span></li>").join("") + "</ul>" :
       '<p class="empty">No dated fairs yet this month' + grp + ". Dates are often announced only a few weeks ahead. No fair for your work? <a href=\"/organise/\">Organise one</a>.</p>") +
       (yr ? '<p class="off">Plus ' + yr + ' year-round hub' + (yr > 1 ? "s and monthly melas" : "") + ': <a href="#events">see Fairs</a>.</p>' : "") + "</div>";
     $("#monthout").innerHTML = h;
@@ -249,7 +250,19 @@
       const none = $("#who-none");
       if (none) none.hidden = !(state.who && state.who !== "all" && shown === 0);
       const live = $("#who-live");
-      if (live && fromOtherFilter === true && state.who && state.who !== "all") live.textContent = shown + (shown === 1 ? " dated event shown." : " dated events shown.");
+      if (live && fromOtherFilter === true) live.textContent = shown + (shown === 1 ? " dated event shown." : " dated events shown.");
+      const sp = $("#who-split");
+      if (sp) {
+        const allRes = datedUp().filter(li => li.dataset.who === "restricted");
+        const dgr = allRes.filter(li => /DGR|ex-servicemen/i.test(li.textContent)).length;
+        const agni = allRes.filter(li => /Agniveer/i.test(li.textContent)).length;
+        const other = allRes.length - dgr - agni;
+        const parts = [];
+        if (dgr) parts.push(dgr + " job fair" + (dgr === 1 ? "" : "s") + " for ex-servicemen");
+        if (agni) parts.push(agni + " Agniveer recruitment rall" + (agni === 1 ? "y" : "ies") + " for candidates who cleared an exam");
+        if (other) parts.push(other + " event" + (other === 1 ? "" : "s") + " that hands out government appointment letters");
+        if (allRes.length) sp.textContent = "Of all " + datedUp().length + " dated events, the " + allRes.length + " with restricted entry are " + parts.join(", ") + ".";
+      }
     };
     box.hidden = false;
     $$(".whochip", box).forEach(b => b.addEventListener("click", () => {
@@ -263,12 +276,15 @@
     window.p37Who();
   })();
   refreshEvents();
-  // P37: with JavaScript, undated series cards can land under the current or usual month. Name that group as a series.
+  // P38: keep undated series cards under their own series headings instead of merging them under a calendar month.
   $$("#evup > li.evmon").forEach(g => {
     const cards = $$(".evi", g);
-    if (cards.length && cards.every(li => li.dataset.series && !li.dataset.start) && /^(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$/.test($("h4", g).textContent)) {
-      $("h4", g).textContent = cards.length === 1 ? "Series: " + $(".evn", cards[0]).textContent.trim() : "Series with no confirmed next date";
-      g.classList.remove("now");  // a series heading is not a month, so no "This month" tag
+    if (cards.length && cards.every(li => li.dataset.series && !li.dataset.start)) {
+      const h4 = $("h4", g);
+      if (h4 && !/^Series/.test(h4.textContent)) {
+        h4.textContent = cards.length === 1 ? "Series: " + $(".evn", cards[0]).textContent.trim() : "Series with no confirmed next date";
+      }
+      g.classList.remove("now");
     }
   });
   // grid: no fair dots (phase 14); upcoming fairs live in By month and Fairs

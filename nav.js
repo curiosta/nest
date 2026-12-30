@@ -60,20 +60,30 @@
     }
 
     /* ---- folds ---- */
-    var folds = [].slice.call(document.querySelectorAll("details.fold"));
+    var folds = Array.from(document.querySelectorAll("details.fold"));
     function openAround(el) {
-      var d = el && el.closest ? el.closest("details") : null, any = false;
-      while (d) { if (!d.open) { d.open = true; any = true; } d = d.parentElement ? d.parentElement.closest("details") : null; }
+      if (!el) return false;
+      var any = false;
+      var p = el.tagName === "DETAILS" ? el : (el.closest ? el.closest("details") : null);
+      while (p) { if (!p.open) { p.open = true; any = true; } p = p.parentElement && p.parentElement.closest ? p.parentElement.closest("details") : null; }
+      if (!any && el.querySelector) {
+        var child = el.querySelector(":scope > details");
+        if (child && !child.open) { child.open = true; any = true; }
+      }
       return any;
     }
     function target() {
       var id = location.hash ? decodeURIComponent(location.hash.slice(1)) : "";
       return id ? document.getElementById(id) : null;
     }
+    function openHashTarget() {
+      var t = target();
+      if (t && openAround(t)) t.scrollIntoView();
+    }
     function applySize() {
       if (narrow.matches) folds.forEach(function (d) { if (!d.hasAttribute("data-open")) d.open = false; });
       else folds.forEach(function (d) { d.open = true; });
-      var t = target(); if (t && openAround(t)) t.scrollIntoView();
+      openHashTarget();
     }
     if (folds.length) {
       applySize();
@@ -81,15 +91,18 @@
         if (narrow.matches) folds.forEach(function (d) { if (!d.hasAttribute("data-open")) d.open = false; });
         else folds.forEach(function (d) { d.open = true; });
       });
-      window.addEventListener("hashchange", function () { var t = target(); if (t && openAround(t)) t.scrollIntoView(); });
-      document.addEventListener("click", function (e) {
-        var a = e.target.closest ? e.target.closest('a[href*="#"]') : null; if (!a) return;
-        var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
-        if (u.pathname !== location.pathname || !u.hash || u.hash === location.hash) {
-          if (u.pathname === location.pathname && u.hash) { var t = document.getElementById(decodeURIComponent(u.hash.slice(1))); if (t && openAround(t)) t.scrollIntoView(); }
-        }
-      });
+    } else {
+      openHashTarget();
     }
+    window.addEventListener("hashchange", openHashTarget);
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest('a[href*="#"]') : null; if (!a) return;
+      var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+      if (u.pathname === location.pathname && u.hash) {
+        var t = document.getElementById(decodeURIComponent(u.hash.slice(1)));
+        if (t && openAround(t)) t.scrollIntoView();
+      }
+    });
 
     // P32 (28 Dec 2026): one-page printable summary button on /organise/ and /ngo/
     Array.from(document.querySelectorAll("[data-print-summary]")).forEach(function (pb) {
