@@ -85,7 +85,8 @@
     $$(".chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.g === g)));
     $$("#cal tbody").forEach(tb => { const gp = tb.dataset.group || "";
       tb.hidden = gp.indexOf("side-") === 0 ? !(g === "all" && (!state.side || state.side === "all" || gp === "side-" + state.side)) : !((g === "all" && sideOk([gp])) || tb.dataset.group === g); });
-    $$("#evlist .evi").forEach(li => { const stOk = state.st === "all" || li.dataset.state === state.st || (state.st !== "India" && li.dataset.state === "India" && Boolean(li.dataset.yr)); li.hidden = !(inDom(li) && stOk); });
+    $$("#evlist .evi").forEach(li => { const stOk = state.st === "all" || li.dataset.state === state.st || (state.st !== "India" && li.dataset.state === "India" && Boolean(li.dataset.yr)); const whoOk = !state.who || state.who === "all" || li.dataset.who === state.who; li.hidden = !(inDom(li) && stOk && whoOk); });
+    if (window.p37Who) window.p37Who(true);
     $$("#evlist .evmon").forEach(m => { m.hidden = !$$(".evi", m).some(li => !li.hidden); });
     $("#evnone").hidden = $$("#evup .evi").some(li => !li.hidden);
     const pv = $$("#evpastlist .evi").filter(li => !li.hidden).length;
@@ -147,7 +148,7 @@
     });
     D.series.forEach(s => {
       if (!s.usual || s.usual.indexOf(m) < 0 || !inG(s.domains)) return;
-      evs.push({ k: "9", name: s.name, t: s.pending, where: s.where, url: s.url });
+      evs.push({ k: "9", name: s.name, t: s.pending, where: s.where, url: s.url, linkLabel: s.linkLabel });
     });
     evs.sort((a, b) => a.k < b.k ? -1 : a.k > b.k ? 1 : a.name.localeCompare(b.name));
     const yr = D.hubs.filter(i => inG(D.fairs[i].domains)).length + D.series.filter(s => s.monthly && inG(s.domains)).length;
@@ -232,7 +233,44 @@
     $("#pyrs").textContent = ys.length > 1 ? ys[0] + " to " + ys[ys.length - 1] : (ys[0] || "");
     $("#evpast").hidden = !past.length;
   }
+  // P37: open and restricted counts for dated events in Coming up, and the who-can-take-part filter.
+  (function () {
+    const box = $("#who-filter"); if (!box) return;
+    state.who = "all";
+    const datedUp = () => $$("#evup .evi[data-who]");
+    window.p37Who = function (fromOtherFilter) {
+      const vis = datedUp().filter(li => { const stOk = state.st === "all" || li.dataset.state === state.st || (state.st !== "India" && li.dataset.state === "India" && Boolean(li.dataset.yr)); return inDom(li) && stOk; });
+      const o = vis.filter(li => li.dataset.who === "open").length, r = vis.filter(li => li.dataset.who === "restricted").length;
+      const c = $("#who-counts");
+      if (c) c.querySelector("b").textContent = vis.length + (vis.length === 1 ? " dated event is coming up" : " dated events are coming up") + (vis.length !== datedUp().length ? " with the current filters" : "") + ".";
+      if ($("#who-open")) $("#who-open").textContent = o;
+      if ($("#who-res")) $("#who-res").textContent = r;
+      const shown = datedUp().filter(li => !li.hidden).length;
+      const none = $("#who-none");
+      if (none) none.hidden = !(state.who && state.who !== "all" && shown === 0);
+      const live = $("#who-live");
+      if (live && fromOtherFilter === true && state.who && state.who !== "all") live.textContent = shown + (shown === 1 ? " dated event shown." : " dated events shown.");
+    };
+    box.hidden = false;
+    $$(".whochip", box).forEach(b => b.addEventListener("click", () => {
+      state.who = b.dataset.who;
+      $$(".whochip", box).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      applyDom(state.g, false);
+      const shown = datedUp().filter(li => !li.hidden).length;
+      const live = $("#who-live");
+      if (live) live.textContent = shown + (shown === 1 ? " dated event shown." : " dated events shown.");
+    }));
+    window.p37Who();
+  })();
   refreshEvents();
+  // P37: with JavaScript, undated series cards can land under the current or usual month. Name that group as a series.
+  $$("#evup > li.evmon").forEach(g => {
+    const cards = $$(".evi", g);
+    if (cards.length && cards.every(li => li.dataset.series && !li.dataset.start) && /^(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$/.test($("h4", g).textContent)) {
+      $("h4", g).textContent = cards.length === 1 ? "Series: " + $(".evn", cards[0]).textContent.trim() : "Series with no confirmed next date";
+      g.classList.remove("now");  // a series heading is not a month, so no "This month" tag
+    }
+  });
   // grid: no fair dots (phase 14); upcoming fairs live in By month and Fairs
 
   // ---------- deep links: ?domain=<slug> (domain pages) and #s-<slug> ----------

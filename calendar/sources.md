@@ -328,3 +328,41 @@ Domains are grouped by side: 17 Work with AI, 5 Work for AI. Two domains added: 
 - **Bharat Renewable Job Fair 2.0 (29 to 31 Jan 2027):** kept the event listing source. No official job fair page found.
 - **Not listed:** Salem micro job fair (8 Jan 2027), because its official page lists no employers yet. No dated job fair for April 2027 was found. No dated fair was found for live events, mining and maritime, craft and heritage, survey and geospatial, or data centres.
 - **Official year-round intake portals (11), each checked 30 Dec 2026:** Apprenticeship India (National Apprenticeship Promotion Scheme), https://www.apprenticeshipindia.gov.in/; National Apprenticeship Training Scheme (NATS), https://nats.education.gov.in/; National Career Service, https://www.ncs.gov.in/; Skill India Digital Hub, https://www.skillindiadigital.gov.in/home; Directorate General of Maritime Administration: licensed recruitment and placement agencies, https://dgma.gov.in/crew-division/list-of-valid-invalid-temporarily-suspended-rpsl; Office of the Development Commissioner (Handicrafts): artisan registration, https://indian.handicrafts.gov.in/; Survey of India: National Institute for Geo-Informatics Science and Technology training portal, https://lms.surveyofindia.gov.in/; Chhattisgarh e-Rozgar, https://erojgar.cg.gov.in/; Tamil Nadu Private Job Portal, https://www.tnprivatejobs.tn.gov.in/; Maharashtra MahaSwayam, https://rojgar.mahaswayam.gov.in/; Karnataka Udyoga Sethu, https://udyogasethu.karnataka.gov.in/.
+
+## Source labels on calendar cards (checked 30 Dec 2026)
+
+Each card badge now matches the page the card links to. A badge with a tick (government, NSDC, campus, industry or private-verified source) stays only where the linked page is an official page. Cards that link only to a news report or an event listing now say "News report" or "Event listing". The Keonjhar card links to the official Facebook page of the Model Career Centre, so its link reads "Official social media post".
+
+| Card | Old badge | Old link label | New label | Linked site |
+| --- | --- | --- | --- | --- |
+| Rajkot Cluster-Level Job Fair (Rozgaar Bharti Mela) | ✓ Gov source | News report | News report | www.bhaskarenglish.in |
+| National Rozgar Mela: 21st edition (government appointment letters) | ✓ Gov source | News report | News report | www.moneycontrol.com |
+| Recruitment rally: Agniveer (Army), Varanasi | ✓ Gov source | News report | News report | www.livehindustan.com |
+| Bharat Renewable Job Fair 2.0 (2nd Edition) | ✓ Industry | Event listing | Event listing | allevents.in |
+| Recruitment rally: Agniveer (Army), Bikaner | ✓ Gov source | News report | News report | www.bhaskar.com |
+| Recruitment rally: Agniveer (Army), Muzaffarpur | ✓ Gov source | News report | News report | www.jagran.com |
+| Job fair at Grizzly College of Education, Koderma | ✓ Campus source | News report | News report | samridhjharkhand.com |
+| Recruitment rally: Agniveer (Army), Godhra | ✓ Gov source | News report | News report | english.hindfirst.in |
+| Recruitment rally: Agniveer (Army), Gaya | ✓ Gov source | News report | News report | www.bhaskar.com |
+| Namo Maharojgar Melava (Maharashtra) | ✓ Gov source | Official page | News report | civicmirror.in |
+| Niyukti mega job fair (Kerala) | ✓ Gov source | Official page | News report | www.thehindu.com |
+| Siwan District Rozgar & Career Guidance Mela | ✓ Gov source | Official page | News report | www.bhaskar.com |
+| Recruitment rally: Agniveer (Army) — Roorkee | ✓ Gov source | Official page | News report | timesofindia.indiatimes.com |
+| Recruitment rally: Agniveer (Army) — Sikar | ✓ Gov source | Official page | News report | www.bhaskar.com |
+| Recruitment rally: Agniveer (Army) — Visapur, Chandrapur | ✓ Gov source | Official page | News report | www.thebridgechronicle.com |
+| Chennai private-sector recruitment camp — Ashok Nagar | ✓ Gov source | Official page | News report | www.newindianexpress.com |
+| Job Mela — Sub Employment Exchange, Amalapuram | ✓ Gov source | Official page | News report | education.sakshi.com |
+| Bihar State-Level Employment Fair 2026 — Health & Allied Sectors (Patna) | ✓ Gov source | Official page | News report | timesofindia.indiatimes.com |
+| Recruitment rally: Agniveer (Army) — Ballari | ✓ Gov source | Official page | News report | www.thehindu.com |
+| UP Rozgaar Mahakumbh 2025 — Lucknow | ✓ Gov source | Official page | News report | government.economictimes.indiatimes.com |
+| IYC Maha Rojgar Mela — Patna | ✓ Private-verified source | Official page | News report | indianexpress.com |
+| Bihar Mega Job Fair 2025 — Patna (Labour Resources Dept) | ✓ Gov source | Official page | News report | www.thedailyjagran.com |
+| IYC Mega Job Fair 2025 — Delhi | ✓ Private-verified source | Official page | News report | theprint.in |
+| Rajasthan Youth Congress employment fair — Jaipur | ✓ Private-verified source | Official page | News report | www.theweek.in |
+| Recruitment rally: Agniveer (Army) — Madikeri | ✓ Gov source | Official page | News report | www.thehindu.com |
+| Namo Maharojgar Melava — Baramati (Pune division) | ✓ Gov source | Official page | News report | civicmirror.in |
+| Namo Maharojgar Melava — Nagpur | ✓ Gov source | Official page | News report | marathi.indiatimes.com |
+| NCS Mega Job Fair cum Shramik Chaupal (Bhopal) | ✓ Gov source | Official page | News report | government.economictimes.indiatimes.com |
+| Niyukti Mega Job Fair 2023 — Kochi | ✓ Gov source | Official page | News report | www.thehindu.com |
+| Niyukthi 2021 — Kozhikode district job fair | ✓ Gov source | Official page | News report | www.thehindu.com |
+| Dindigul District Mega Job Mela | ✓ Gov source | Official page | News report | www.thehindu.com |
