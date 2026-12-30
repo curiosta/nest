@@ -232,3 +232,7 @@ main.kc .lvnote a{color:var(--sea-500);font-weight:600;text-decoration:underline
 .hub-card h4{margin:0 0 4px;font:700 .96rem var(--sans);line-height:1.35}
 .hub-card h4 a{color:var(--sea-900);text-decoration:underline;text-underline-offset:2px}
 .hub-card p{margin:0;font-size:.85rem;color:var(--ink-2)}
+/* P35 (30 Dec 2026): official year-round intake portals */
+.intake-box{border-left:4px solid var(--sea-500)}
+.intake-dom{display:inline-block;font-size:.75rem;color:var(--ink-2);margin-left:6px}
+.intake-v{margin-top:4px;font-size:.8rem;color:var(--ink-2)}

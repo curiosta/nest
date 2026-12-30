@@ -143,7 +143,7 @@
     const evs = [];
     D.fairs.forEach(f => {
       if (!f.start || f.end < TODAY || !inG(f.domains) || (state.st !== "all" && f.state !== state.st)) return;
-      if (f.start.slice(0, 7) <= ym && f.end.slice(0, 7) >= ym) evs.push({ k: f.start, name: f.name, t: (f.start <= TODAY ? "On now · " : "") + f.when, where: f.where, url: f.url });
+      if (f.start.slice(0, 7) <= ym && f.end.slice(0, 7) >= ym) evs.push({ k: f.start, name: f.name, t: (f.start <= TODAY ? "On now · " : "") + f.when, where: f.where, url: f.url, linkLabel: f.linkLabel });
     });
     D.series.forEach(s => {
       if (!s.usual || s.usual.indexOf(m) < 0 || !inG(s.domains)) return;
@@ -154,7 +154,7 @@
     let h = '<div class="mcol"><h3><span class="key P" aria-hidden="true"></span>Peak</h3>' + (peak.length ? "<ul>" + peak.map(item).join("") + "</ul>" : '<p class="empty">No domain at its peak' + grp + ".</p>") + "</div>";
     h += '<div class="mcol"><h3><span class="key Y" aria-hidden="true"></span>Possible</h3>' + (poss.length ? "<ul>" + poss.map(item).join("") + "</ul>" : '<p class="empty">Nothing marked possible' + grp + ".</p>") + "</div>";
     h += '<div class="mcol"><h3><span class="key E" aria-hidden="true"></span>Fairs</h3>' + (evs.length ? "<ul>" + evs.map(e =>
-      "<li><b>" + H(e.name) + '</b><span class="nt">' + H(e.t) + " · " + H(e.where) + " · " + ext(e.url, "Official page ↗") + "</span></li>").join("") + "</ul>" :
+      "<li><b>" + H(e.name) + '</b><span class="nt">' + H(e.t) + " · " + H(e.where) + " · " + ext(e.url, e.linkLabel || "Official page ↗") + "</span></li>").join("") + "</ul>" :
       '<p class="empty">No dated fairs yet this month' + grp + ". Dates are often announced only a few weeks ahead. No fair for your work? <a href=\"/organise/\">Organise one</a>.</p>") +
       (yr ? '<p class="off">Plus ' + yr + ' year-round hub' + (yr > 1 ? "s and monthly melas" : "") + ': <a href="#events">see Fairs</a>.</p>' : "") + "</div>";
     $("#monthout").innerHTML = h;
